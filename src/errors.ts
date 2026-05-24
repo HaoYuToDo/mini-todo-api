@@ -1,7 +1,9 @@
-// Day 10 - 自定义错误类
+// Day 11 - 自定义错误类
 
 export class AppError extends Error {
-  constructor(message, statusCode = 400) {
+  statusCode: number;
+
+  constructor(message: string, statusCode = 400) {
     super(message);
     this.statusCode = statusCode;
     this.name = "AppError";
@@ -15,7 +17,7 @@ export class NotFoundError extends AppError {
 }
 
 export class ValidationError extends AppError {
-  constructor(message) {
+  constructor(message: string) {
     super(message, 422);
   }
 }
